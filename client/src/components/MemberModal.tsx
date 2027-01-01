@@ -1,14 +1,15 @@
 import { useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ExternalLink, Sparkles, X } from "lucide-react";
+import { ExternalLink, X } from "lucide-react";
 import type { Member } from "@/data/team";
 
 type Props = {
   member: Member | null;
+  index?: number;
   onClose: () => void;
 };
 
-export default function MemberModal({ member, onClose }: Props) {
+export default function MemberModal({ member, index, onClose }: Props) {
   useEffect(() => {
     if (!member) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
@@ -24,7 +25,7 @@ export default function MemberModal({ member, onClose }: Props) {
     <AnimatePresence>
       {member && (
         <motion.div
-          className="fixed inset-0 z-[90] flex items-end justify-center p-0 sm:items-center sm:p-6"
+          className="fixed inset-0 z-[90] flex items-end justify-center sm:items-center sm:p-6"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -36,108 +37,89 @@ export default function MemberModal({ member, onClose }: Props) {
             type="button"
             aria-label="Закрыть"
             onClick={onClose}
-            className="absolute inset-0 bg-black/70 backdrop-blur-sm"
+            className="absolute inset-0 bg-black/85 backdrop-blur-sm"
           />
           <motion.div
-            initial={{ y: 80, opacity: 0, scale: 0.96 }}
+            initial={{ y: 60, opacity: 0, scale: 0.98 }}
             animate={{ y: 0, opacity: 1, scale: 1 }}
-            exit={{ y: 60, opacity: 0, scale: 0.97 }}
-            transition={{ type: "spring", stiffness: 260, damping: 26 }}
-            className="relative max-h-[92dvh] w-full max-w-3xl overflow-y-auto rounded-t-[2rem] border border-white/15 bg-[#17102e]/95 shadow-2xl sm:rounded-[2rem]"
+            exit={{ y: 40, opacity: 0, scale: 0.98 }}
+            transition={{ type: "spring", stiffness: 280, damping: 28 }}
+            className="relative max-h-[92dvh] w-full max-w-2xl overflow-y-auto rounded-t-3xl border border-neutral-700 bg-neutral-950 shadow-2xl sm:rounded-3xl"
           >
-            <div
-              aria-hidden
-              className={`absolute inset-x-0 top-0 h-40 bg-gradient-to-br ${member.gradient} opacity-25 blur-2xl`}
-            />
+            <div aria-hidden className="absolute inset-x-0 top-0 h-1 bg-lime-400" />
             <button
               type="button"
               onClick={onClose}
               aria-label="Закрыть досье"
-              className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur transition hover:rotate-90 hover:bg-black/80"
+              className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-neutral-800 text-white ring-1 ring-neutral-700 transition hover:rotate-90 hover:bg-neutral-700"
             >
               <X className="h-5 w-5" />
             </button>
 
-            <div className="relative grid gap-6 p-6 sm:grid-cols-[260px_1fr] sm:p-8">
-              <div>
+            <div className="p-6 pt-8 sm:p-8">
+              <div className="flex flex-col items-center text-center sm:flex-row sm:items-start sm:text-left sm:gap-7">
                 <motion.img
-                  src={member.photo}
+                  src={member.icon}
                   alt={member.name}
-                  className="aspect-square w-full rounded-[1.5rem] object-cover shadow-xl"
-                  initial={{ rotate: -3, scale: 0.94 }}
-                  animate={{ rotate: 0, scale: 1 }}
-                  transition={{ type: "spring", stiffness: 200, damping: 18, delay: 0.08 }}
+                  className="h-40 w-40 shrink-0 rounded-full object-cover shadow-[0_0_0_3px_#262626,0_0_40px_rgba(163,230,53,0.25)]"
+                  initial={{ scale: 0.9, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  transition={{ type: "spring", stiffness: 220, damping: 20, delay: 0.05 }}
                 />
-                {member.photoAlt && (
-                  <img
-                    src={member.photoAlt}
-                    alt={`${member.name} — ещё фото`}
-                    className="mt-3 aspect-square w-full rounded-[1.5rem] object-cover opacity-90 shadow-lg"
-                    loading="lazy"
-                  />
-                )}
-              </div>
-
-              <div>
-                {member.role && (
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-300/20 px-3 py-1 text-xs font-bold uppercase tracking-wider text-amber-200">
-                    <Sparkles className="h-3.5 w-3.5" /> {member.role}
-                  </span>
-                )}
-                <h3 className="font-display mt-3 text-4xl font-extrabold leading-none text-white">
-                  {member.name}
-                </h3>
-                <p className="mt-2 text-sm font-medium text-white/60">
-                  aka {member.aka.join(" · ")}
-                </p>
-                <p className="mt-4 text-[15px] leading-relaxed text-white/85">{member.bio}</p>
-
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {member.tags.map((t) => (
-                    <span
-                      key={t}
-                      className="rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white/90"
-                    >
-                      {t}
+                <div className="mt-5 sm:mt-1">
+                  {typeof index === "number" && (
+                    <span className="font-mono text-sm font-bold tracking-[0.3em] text-lime-300">
+                      № {String(index + 1).padStart(2, "0")}
                     </span>
-                  ))}
+                  )}
+                  <h3 className="font-display mt-1 text-3xl font-black leading-none text-white sm:text-4xl">
+                    {member.nick}
+                  </h3>
+                  <p className="mt-2 text-base font-semibold text-neutral-300">{member.name}</p>
+                  <div className="mt-3 flex flex-wrap justify-center gap-2 sm:justify-start">
+                    {member.age && (
+                      <span className="rounded-full border border-neutral-700 px-3 py-1 font-mono text-xs text-neutral-200">
+                        {member.age} years
+                      </span>
+                    )}
+                    {member.role && (
+                      <span className="rounded-full bg-lime-400 px-3 py-1 text-xs font-black uppercase tracking-wide text-black">
+                        {member.role}
+                      </span>
+                    )}
+                  </div>
+                  <p className="mt-3 text-sm text-neutral-500">
+                    aka {member.aka.join(" · ")}
+                  </p>
                 </div>
+              </div>
 
-                {member.link && (
-                  <a
-                    href={member.link.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="mt-6 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-amber-400 to-orange-400 px-5 py-2.5 text-sm font-bold text-black shadow-lg transition hover:scale-[1.03]"
+              <p className="mt-7 rounded-2xl border border-neutral-800 bg-neutral-900 p-5 text-[15px] leading-relaxed text-neutral-200">
+                {member.bio}
+              </p>
+
+              <div className="mt-5 flex flex-wrap gap-2">
+                {member.tags.map((t) => (
+                  <span
+                    key={t}
+                    className="rounded-full bg-neutral-800 px-3 py-1.5 text-xs font-semibold text-neutral-200 ring-1 ring-neutral-700"
                   >
-                    {member.link.label} <ExternalLink className="h-4 w-4" />
-                  </a>
-                )}
+                    {t}
+                  </span>
+                ))}
               </div>
-            </div>
 
-            {member.videos && member.videos.length > 0 && (
-              <div className="relative px-6 pb-8 sm:px-8">
-                <h4 className="font-display mb-3 text-sm font-bold uppercase tracking-widest text-white/60">
-                  Видео из архива команды
-                </h4>
-                <div
-                  className={`grid gap-3 ${member.videos.length > 1 ? "sm:grid-cols-2" : ""}`}
+              {member.link && (
+                <a
+                  href={member.link.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-7 inline-flex items-center gap-2 rounded-full bg-lime-400 px-5 py-2.5 text-sm font-black text-black transition hover:bg-lime-300"
                 >
-                  {member.videos.map((v, i) => (
-                    <video
-                      key={v}
-                      src={v}
-                      controls
-                      playsInline
-                      preload="metadata"
-                      className="w-full rounded-2xl bg-black shadow-lg"
-                      aria-label={`Видео участника ${member.name}, часть ${i + 1}`}
-                    />
-                  ))}
-                </div>
-              </div>
-            )}
+                  {member.link.label} <ExternalLink className="h-4 w-4" />
+                </a>
+              )}
+            </div>
           </motion.div>
         </motion.div>
       )}

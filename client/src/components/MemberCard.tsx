@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Play, Sparkles } from "lucide-react";
+import { Crown } from "lucide-react";
 import type { Member } from "@/data/team";
 
 type Props = {
@@ -9,64 +9,79 @@ type Props = {
 };
 
 export default function MemberCard({ member, index, onOpen }: Props) {
+  const num = String(index + 1).padStart(2, "0");
   return (
     <motion.button
       type="button"
       onClick={() => onOpen(member)}
-      initial={{ opacity: 0, y: 48, rotate: index % 2 === 0 ? -2 : 2 }}
-      whileInView={{ opacity: 1, y: 0, rotate: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.7, delay: (index % 4) * 0.1, ease: [0.22, 1, 0.36, 1] }}
-      whileHover={{ y: -10, rotate: index % 2 === 0 ? -1 : 1, scale: 1.02 }}
-      whileTap={{ scale: 0.98 }}
-      className="group relative w-full overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.06] p-3 text-left shadow-[0_20px_60px_-20px_rgba(0,0,0,0.7)] backdrop-blur-md transition-shadow duration-500 hover:shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
-      aria-label={`Открыть досье: ${member.name}`}
+      initial={{ opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-40px" }}
+      transition={{ duration: 0.5, delay: (index % 3) * 0.08, ease: [0.22, 1, 0.36, 1] }}
+      whileHover={{ y: -6 }}
+      whileTap={{ scale: 0.985 }}
+      className="group relative w-full overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-900/80 p-5 text-left transition-colors duration-300 hover:border-lime-400/70 hover:bg-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-400"
+      aria-label={`Открыть досье: ${member.name} (${member.nick})`}
     >
-      {/* glow */}
       <div
         aria-hidden
-        className={`absolute -inset-10 bg-gradient-to-br ${member.gradient} opacity-0 blur-3xl transition-opacity duration-700 group-hover:opacity-30`}
+        className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-lime-400/0 to-transparent transition-all duration-500 group-hover:via-lime-400/80"
       />
-      <div className="relative overflow-hidden rounded-[1.6rem]">
-        <img
-          src={member.photo}
-          alt={member.name}
-          loading="lazy"
-          className="aspect-square w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-        {member.role && (
-          <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-black/50 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-200 backdrop-blur">
-            <Sparkles className="h-3 w-3" /> {member.role}
+      <div className="flex items-start justify-between gap-3">
+        <span className="font-mono text-sm font-bold tracking-widest text-neutral-500 transition-colors group-hover:text-lime-300">
+          {num}
+        </span>
+        {member.role ? (
+          <span className="inline-flex items-center gap-1 rounded-full bg-lime-400 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-black">
+            <Crown className="h-3 w-3" /> {member.role}
+          </span>
+        ) : member.age ? (
+          <span className="rounded-full border border-neutral-700 px-2.5 py-1 font-mono text-[11px] font-semibold text-neutral-300">
+            {member.age} лет
+          </span>
+        ) : (
+          <span className="rounded-full border border-neutral-700 px-2.5 py-1 text-[11px] font-semibold text-neutral-400">
+            состав
           </span>
         )}
-        {member.videos && (
-          <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-black/50 px-3 py-1 text-[11px] font-bold text-white backdrop-blur">
-            <Play className="h-3 w-3 fill-current" /> видео
-          </span>
-        )}
-        <div className="absolute bottom-3 left-4 right-4">
-          <h3 className="font-display text-2xl font-bold leading-tight text-white drop-shadow">
-            {member.name}
-          </h3>
-          <p className="mt-0.5 truncate text-sm text-white/75">aka {member.aka.join(" · ")}</p>
-        </div>
       </div>
-      <div className="relative flex flex-wrap gap-1.5 px-2 pb-2 pt-3">
+
+      <div className="mt-5 flex flex-col items-center text-center">
+        <div className="relative">
+          <img
+            src={member.icon}
+            alt={member.name}
+            loading="lazy"
+            className="h-28 w-28 rounded-full object-cover ring-2 ring-neutral-700 transition-all duration-500 group-hover:scale-[1.04] group-hover:ring-lime-400"
+          />
+          <span
+            aria-hidden
+            className="absolute inset-0 rounded-full bg-lime-400/0 blur-xl transition-all duration-500 group-hover:bg-lime-400/25"
+          />
+        </div>
+        <h3 className="font-display mt-4 text-xl font-extrabold leading-tight text-white">
+          {member.nick}
+        </h3>
+        <p className="mt-1 text-sm font-medium text-neutral-400">{member.name}</p>
+        {member.age && (
+          <p className="mt-0.5 font-mono text-xs text-neutral-500">{member.age} years</p>
+        )}
+      </div>
+
+      <div className="mt-4 flex flex-wrap justify-center gap-1.5">
         {member.tags.slice(0, 3).map((t) => (
           <span
             key={t}
-            className="rounded-full border border-white/15 bg-white/10 px-2.5 py-1 text-[11px] font-medium text-white/85"
+            className="rounded-full bg-neutral-800 px-2.5 py-1 text-[11px] font-medium text-neutral-300 ring-1 ring-neutral-700/70"
           >
             {t}
           </span>
         ))}
-        <span
-          className="ml-auto self-center text-xs font-semibold text-white/60 transition-colors group-hover:text-white"
-        >
-          досье →
-        </span>
       </div>
+
+      <p className="mt-4 text-center text-xs font-bold uppercase tracking-widest text-neutral-500 transition-colors group-hover:text-lime-300">
+        Досье →
+      </p>
     </motion.button>
   );
 }

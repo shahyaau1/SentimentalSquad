@@ -1,28 +1,20 @@
-import { Sparkle } from "lucide-react";
-
-const WORDS = [
-  "Sentimental Squad",
-  "0wner",
-  "фантомный дефер",
-  "brusik shop",
-  "стержень имеется",
-  "топ-1 PvP разума",
-  "они меня не пройдут",
-  "3 дня без сна",
-  "Clan · Friends",
-];
+import { MEMBERS } from "@/data/team";
 
 export default function Marquee() {
-  const row = [...WORDS, ...WORDS];
+  const words = MEMBERS.map((m) => m.nick);
+  const row = [...words, ...words];
   return (
-    <div className="relative overflow-hidden border-y border-white/10 bg-white/[0.04] py-4 backdrop-blur-sm" aria-hidden>
-      <div className="animate-marquee flex w-max items-center gap-8 pr-8">
+    <div
+      className="relative overflow-hidden border-y border-neutral-800 bg-neutral-950 py-3.5"
+      aria-hidden
+    >
+      <div className="animate-marquee flex w-max items-center gap-10 pr-10">
         {row.map((w, i) => (
-          <span key={i} className="flex items-center gap-8 whitespace-nowrap">
-            <span className="font-display text-sm font-bold uppercase tracking-[0.2em] text-white/70">
+          <span key={i} className="flex items-center gap-10 whitespace-nowrap">
+            <span className="font-mono text-sm font-bold uppercase tracking-[0.25em] text-neutral-400">
               {w}
             </span>
-            <Sparkle className="h-4 w-4 text-amber-300" />
+            <span className="h-1.5 w-1.5 rounded-full bg-lime-400" />
           </span>
         ))}
       </div>

@@ -1,118 +1,137 @@
 export type Member = {
   id: string;
+  /** основной игровой ник */
+  nick: string;
+  /** имя / отображаемое имя */
   name: string;
+  /** все остальные ники */
   aka: string[];
+  age?: number;
   role?: string;
-  photo: string;
-  photoAlt?: string;
+  icon: string;
+  /** смягчённое описание из нового репозитория */
   bio: string;
   tags: string[];
-  gradient: string; // tailwind gradient classes for glow / accents
-  accent: string; // hex for chips & glow
-  videos?: string[];
   link?: { label: string; href: string };
 };
 
+const DEFAULT_ICON = "/team/icons/default-avatar.jpg";
+
 export const MEMBERS: Member[] = [
   {
-    id: "andryuha",
-    name: "Андрюха",
-    aka: ["0lyx", "0neLoveInMyHeart", "NightCortel", "KsyushaTorpeda"],
+    id: "olyx",
+    nick: "0lyx",
+    name: "Андрюха · Олух",
+    aka: ["0lyx", "0neLoveInMyHeart", "KsyushaTorpeda"],
+    age: 18,
     role: "0wner Sentimental",
-    photo: "/team/andryuha.jpg",
-    bio: "Основатель и душа команды. БАН нахуй — это не угроза, это приветствие. Убийца егеря и трусов твоей мамы, гроза соседки по комнате. Стоп, мне не приятно!",
+    icon: "/team/icons/olyx-andryuha.jpg",
+    bio: "Владелец команды. Фирменное приветствие — «БАН нахуй». Любит худых, ебёт любых: 9 см — больше только в кино. Убийца егеря и трусов твоей мамы, ёбырь твоей соседки по комнате. Стоп, мне не приятно!",
     tags: ["0wner", "БАН нахуй", "4sv", "убийца егеря"],
-    gradient: "from-rose-500 via-orange-400 to-amber-300",
-    accent: "#fb7185",
-    videos: ["/team/video/andryuha.mp4"],
   },
   {
-    id: "nekit",
+    id: "rashik",
+    nick: "Rashik",
     name: "Некит",
     aka: ["hardcode", "KatyaMinet"],
+    age: 19,
     role: "0wner Sentimental",
-    photo: "/team/nekit.jpg",
-    photoAlt: "/team/nekit-2.jpg",
-    bio: "Второй владелец и фантомный дефер. Выпил пива — и жизнь красива. Фарту масти, хуям по пасти: дефать фарму? Не спать 3 дня? Стержень имеется.",
+    icon: "/team/icons/nekit.jpg",
+    bio: "Второй владелец команды. Выпил пива — и жизнь красива. Фарту масти, хуям по пасти: дефать фарму? Не спать 3 дня? ЗА НЕХУЙ. Фантомный дефер, стержень имеется.",
     tags: ["0wner", "фантомный дефер", "стержень имеется", "3 дня без сна"],
-    gradient: "from-violet-500 via-fuchsia-400 to-pink-400",
-    accent: "#c084fc",
-    videos: ["/team/video/nekit.mp4"],
-  },
-  {
-    id: "albert",
-    name: "Альберт",
-    aka: ["ynero4ka", "yusayner", "0AlBrexT"],
-    photo: "/team/albert.jpg",
-    bio: "Миленький, мощный дефер и мастер вертух. Питается чешуйницами, пользователь MAX после поездки с таксистом. Девственник — но с характером.",
-    tags: ["мощный дефер", "вибратор вертухи", "чешуйницы", "MAX"],
-    gradient: "from-sky-400 via-cyan-300 to-teal-300",
-    accent: "#38bdf8",
-  },
-  {
-    id: "georgiy",
-    name: "Георгий",
-    aka: ["PylaHaBuleT", "Uto123", "GeorgyLobanov"],
-    photo: "/team/georgiy.jpg",
-    bio: "HTML & CSS / Python / Java — человек умелый и ИИ-монстр в одном лице. «ЧУВААААААК, Андрюха, заходи в ДС». Они меня не пройдут, даже если ад замёрзнет.",
-    tags: ["html & css", "python / java", "ИИ-монстр", "человек умелый"],
-    gradient: "from-emerald-400 via-lime-300 to-yellow-300",
-    accent: "#34d399",
-    videos: ["/team/video/bg-georgiy.mp4"],
-  },
-  {
-    id: "bronik",
-    name: "Броник",
-    aka: ["brusik shop"],
-    role: "0wner brusik shop",
-    photo: "/team/bronik.jpg",
-    photoAlt: "/team/bronik-2.jpg",
-    bio: "Секс-контроль, фейс-контроль и топ-2 по куни. Бизнесмен: бухой привезёт дилдак с Китая. Diana raider, поставщик всего подряд.",
-    tags: ["brusik shop", "бизнесмен", "фейс-контроль", "поставщик"],
-    gradient: "from-amber-400 via-orange-400 to-red-400",
-    accent: "#fbbf24",
-    videos: ["/team/video/bg-bronik.mp4"],
-    link: { label: "Brusik Shop — Telegram", href: "https://t.me/brusikshop" },
-  },
-  {
-    id: "kirill",
-    name: "Кирилл · Сказка",
-    aka: ["k3strx", "SkazO4n1k", "narkopr1ton", "PussyDestroyer"],
-    photo: "/team/kirill.jpg",
-    bio: "Кирюша «Пися» — крутой пиздюк, сосед под столом и топ-1 PvP своего разума. Выебал Андрюху со счётом 100:1 — и это ещё мягко сказано.",
-    tags: ["топ-1 PvP разума", "сосед под столом", "100:1"],
-    gradient: "from-indigo-400 via-violet-400 to-purple-300",
-    accent: "#818cf8",
-  },
-  {
-    id: "maksim",
-    name: "Максим",
-    aka: ["0nb", "fleks_", "nefleks"],
-    photo: "/team/maksim.jpg",
-    photoAlt: "/team/maksim-2.png",
-    bio: "Максимка: ебырь хонея, зетник и патриот. Не гей (подчёркнуто). Рыгает в микрофон — и это его фирменная фишка. Четыре видео — потому что одного мало.",
-    tags: ["0nb", "патриот", "рыгает в микрофон", "не гей"],
-    gradient: "from-blue-500 via-sky-400 to-cyan-300",
-    accent: "#60a5fa",
-    videos: [
-      "/team/video/maksim1.mp4",
-      "/team/video/maksim2.mp4",
-      "/team/video/maksim3.mp4",
-      "/team/video/maksim4.mp4",
-    ],
   },
   {
     id: "mountain",
-    name: "Mountain",
+    nick: "mountain",
+    name: "Андрюша · Малой",
     aka: ["Vespecs", "llhhf"],
-    photo: "/team/mountain.jpg",
-    bio: "Малой — пробитый лобешник, Бармалей и сын Олуха. Любит получать баны на подшаре. Рабыня? Нет, легенда. Самая высокая вершина команды.",
+    age: 16,
+    icon: "/team/icons/andryusha-mountain.jpg",
+    bio: "Пробитый лобешник, Бармалей и сын Олуха. Любит получать баны на подшаре. Рабыня? Нет — просто на подшаре.",
     tags: ["Бармалей", "сын Олуха", "любит баны", "подшара"],
-    gradient: "from-teal-400 via-emerald-300 to-green-300",
-    accent: "#2dd4bf",
+  },
+  {
+    id: "volf1x",
+    nick: "volf1x",
+    name: "Вулфикс",
+    aka: ["Вулфикс"],
+    icon: DEFAULT_ICON,
+    bio: "Новый участник состава. Иконка пока стандартная — как появится своя, поставим её сюда.",
+    tags: ["новичок состава"],
+  },
+  {
+    id: "yusayner",
+    nick: "Yusayner",
+    name: "Альберт · Юса",
+    aka: ["ynero4ka", "yusayner", "0AlBrexT"],
+    age: 16,
+    icon: "/team/icons/yusa-albert.jpg",
+    bio: "Пиздюк миленький, девственник мощный, дефер вибратор вертухи. Питается чешуйницами, смерть в нищите. Пользователь MAX после поездки с таксистом.",
+    tags: ["мощный дефер", "вертухи", "чешуйницы", "MAX"],
+  },
+  {
+    id: "brusik",
+    nick: "brusik",
+    name: "Броник",
+    aka: ["brusik shop"],
+    age: 18,
+    role: "0wner brusik shop",
+    icon: "/team/icons/bronik-brusik.jpg",
+    bio: "Секс-контроль и бизнес-мен. Топ-2 по куни, фейс-контроль на входе. Diana raider, поставщик: бухой привезёт дилдак с Китая.",
+    tags: ["brusik shop", "бизнес-мен", "фейс-контроль", "поставщик"],
+    link: { label: "Brusik Shop — Telegram", href: "https://t.me/brusikshop" },
+  },
+  {
+    id: "0nb",
+    nick: "0nb",
+    name: "Максимус · Максим",
+    aka: ["0nb", "fleks_", "nefleks"],
+    age: 18,
+    icon: "/team/icons/maksimus.jpg",
+    bio: "Ебырь хонея, зетник и патриот. Не гей — подчёркнуто. Рыгает в микрофон: фирменная фишка, которую знают все.",
+    tags: ["0nb", "патриот", "не гей"],
+  },
+  {
+    id: "skazka",
+    nick: "skazka",
+    name: "Кирилл · Сказка",
+    aka: ["k3strx", "SkazO4n1k", "narkopr1ton", "PussyDestroyer"],
+    age: 18,
+    icon: "/team/icons/skazka-kirill.jpg",
+    bio: "Кирюша «Пися» — крутой пиздюк, сосед под столом и топ-1 PvP своего разума. Выебал Андрюху со счётом 100:1.",
+    tags: ["топ-1 PvP разума", "сосед под столом", "100:1"],
+  },
+  {
+    id: "kondelaka",
+    nick: "Kondelaka",
+    name: "Канделака · Санек",
+    aka: ["Санек"],
+    age: 19,
+    icon: "/team/icons/kandelaka.jpg",
+    bio: "Если легенду забыли — значит, он не был легендой. Имбуля, фарма редстоун-машин, 120 кг монстр, кошмар вертухи.",
+    tags: ["легенда", "редстоун-машины", "120 кг", "кошмар вертухи"],
+  },
+  {
+    id: "rash",
+    nick: "Раш",
+    name: "Раш",
+    aka: ["Раш"],
+    icon: DEFAULT_ICON,
+    bio: "Новый участник состава. Иконка пока стандартная — как появится своя, поставим её сюда.",
+    tags: ["новичок состава"],
+  },
+  {
+    id: "uto",
+    nick: "uto",
+    name: "Георгий · Уто",
+    aka: ["PylaHaBuleT", "Uto123", "GeorgyLobanov"],
+    age: 16,
+    icon: "/team/icons/uto-georgiy.jpg",
+    bio: "HTML & CSS / Python / Java — турничек, ИИ-монстр и человек умелый. «ЧУВАААААААК, Андрюха, заходи в ДС». Final boss of muscle up: они меня не пройдут.",
+    tags: ["html & css", "python / java", "ИИ-монстр", "человек умелый"],
   },
 ];
 
-export const DISCORD_URL = "https://discord.gg/jERSRXBs";
-export const GITHUB_URL = "https://github.com/shahyaau1/Sentimental";
-export const MUSIC_URL = "/team/beggin.mp3";
+export const DISCORD_URL = "https://discord.gg/zHy6fkqtU";
+export const GITHUB_OLD_URL = "https://github.com/shahyaau1/Sentimentall";
+export const DISCORD_ICON = "/team/icons/discord.png";

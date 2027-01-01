@@ -90,8 +90,8 @@ export const MEMBERS: Member[] = [
   },
   {
     id: "brusik",
-    nick: "3213",
-    name: "3213",
+    nick: "brusik",
+    name: "Бронислав",
     aka: ["3213"],
     icon: "/team/icons/bronik-brusik.jpg",
     bio: [

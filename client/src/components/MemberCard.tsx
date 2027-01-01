@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { ChevronRight, Crown } from "lucide-react";
+import AnimatedText from "@/components/AnimatedText";
 import type { Member } from "@/data/team";
 
 type Props = {
@@ -37,19 +38,16 @@ export default function MemberCard({ member, index, onOpen }: Props) {
           className="h-16 w-16 shrink-0 rounded-full object-cover ring-2 ring-neutral-700 transition group-active:ring-lime-400"
         />
         <div className="min-w-0 flex-1">
-          <p className="font-mono text-[11px] font-bold tracking-widest text-neutral-500">{num}</p>
-          <h3 className="font-display truncate text-lg font-extrabold leading-tight text-white">
+          <AnimatedText as="p" className="block font-mono text-[11px] font-bold tracking-widest text-neutral-500">{num}</AnimatedText>
+          <AnimatedText as="h3" delay={0.05} className="font-display block truncate text-lg font-extrabold leading-tight text-white">
             {member.nick}
-          </h3>
-          <p className="truncate text-sm font-medium text-neutral-400">{member.name}</p>
+          </AnimatedText>
+          <AnimatedText as="p" delay={0.1} className="block truncate text-sm font-medium text-neutral-400">{member.name}</AnimatedText>
           <div className="mt-2 flex flex-wrap gap-1.5">
             {member.tags.slice(0, 2).map((t) => (
-              <span
-                key={t}
-                className="rounded-full bg-neutral-800 px-2 py-0.5 text-[10px] font-medium text-neutral-300 ring-1 ring-neutral-700/70"
-              >
+              <AnimatedText key={t} delay={0.15} className="rounded-full bg-neutral-800 px-2 py-0.5 text-[10px] font-medium text-neutral-300 ring-1 ring-neutral-700/70">
                 {t}
-              </span>
+              </AnimatedText>
             ))}
           </div>
         </div>
@@ -59,9 +57,9 @@ export default function MemberCard({ member, index, onOpen }: Props) {
       {/* SM+: centered card */}
       <div className="hidden sm:block">
         <div className="flex items-start justify-between gap-3">
-          <span className="font-mono text-sm font-bold tracking-widest text-neutral-500 transition-colors group-hover:text-lime-300">
+          <AnimatedText className="font-mono text-sm font-bold tracking-widest text-neutral-500 transition-colors group-hover:text-lime-300">
             {num}
-          </span>
+          </AnimatedText>
           {member.role ? (
             <span className="inline-flex items-center gap-1 rounded-full bg-lime-400 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-black">
               <Crown className="h-3 w-3" /> {member.role}
@@ -82,20 +80,17 @@ export default function MemberCard({ member, index, onOpen }: Props) {
               className="absolute inset-0 rounded-full bg-lime-400/0 blur-xl transition-all duration-500 group-hover:bg-lime-400/25"
             />
           </div>
-          <h3 className="font-display mt-4 text-xl font-extrabold leading-tight text-white">
+          <AnimatedText as="h3" delay={0.05} className="font-display mt-4 block text-xl font-extrabold leading-tight text-white">
             {member.nick}
-          </h3>
-          <p className="mt-1 text-sm font-medium text-neutral-400">{member.name}</p>
+          </AnimatedText>
+          <AnimatedText as="p" delay={0.1} className="mt-1 block text-sm font-medium text-neutral-400">{member.name}</AnimatedText>
         </div>
 
         <div className="mt-4 flex flex-wrap justify-center gap-1.5">
           {member.tags.slice(0, 3).map((t) => (
-            <span
-              key={t}
-              className="rounded-full bg-neutral-800 px-2.5 py-1 text-[11px] font-medium text-neutral-300 ring-1 ring-neutral-700/70"
-            >
+            <AnimatedText key={t} delay={0.15} className="rounded-full bg-neutral-800 px-2.5 py-1 text-[11px] font-medium text-neutral-300 ring-1 ring-neutral-700/70">
               {t}
-            </span>
+            </AnimatedText>
           ))}
         </div>
       </div>

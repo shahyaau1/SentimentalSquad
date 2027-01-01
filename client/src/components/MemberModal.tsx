@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
+import AnimatedText from "@/components/AnimatedText";
 import type { Member } from "@/data/team";
 
 type Props = {
@@ -68,14 +69,14 @@ export default function MemberModal({ member, index, onClose }: Props) {
                 />
                 <div className="mt-5 sm:mt-1">
                   {typeof index === "number" && (
-                    <span className="font-mono text-sm font-bold tracking-[0.3em] text-lime-300">
+                    <AnimatedText trigger="load" delay={0.05} className="font-mono text-sm font-bold tracking-[0.3em] text-lime-300">
                       № {String(index + 1).padStart(2, "0")}
-                    </span>
+                    </AnimatedText>
                   )}
-                  <h3 className="font-display mt-1 text-3xl font-black leading-none text-white sm:text-4xl">
+                  <AnimatedText trigger="load" as="h3" delay={0.1} className="font-display mt-1 block text-3xl font-black leading-none text-white sm:text-4xl">
                     {member.nick}
-                  </h3>
-                  <p className="mt-2 text-base font-semibold text-neutral-300">{member.name}</p>
+                  </AnimatedText>
+                  <AnimatedText trigger="load" as="p" delay={0.16} className="mt-2 block text-base font-semibold text-neutral-300">{member.name}</AnimatedText>
                   <div className="mt-3 flex flex-wrap justify-center gap-2 sm:justify-start">
                     {member.role && (
                       <span className="rounded-full bg-lime-400 px-3 py-1 text-xs font-black uppercase tracking-wide text-black">
@@ -83,9 +84,9 @@ export default function MemberModal({ member, index, onClose }: Props) {
                       </span>
                     )}
                   </div>
-                  <p className="mt-3 text-sm text-neutral-500">
+                  <AnimatedText trigger="load" as="p" delay={0.22} className="mt-3 block text-sm text-neutral-500">
                     aka {member.aka.join(" · ")}
-                  </p>
+                  </AnimatedText>
                 </div>
               </div>
 
@@ -99,7 +100,7 @@ export default function MemberModal({ member, index, onClose }: Props) {
                     className="flex items-start gap-3 text-[15px] leading-relaxed text-neutral-200"
                   >
                     <span aria-hidden className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-lime-400" />
-                    <span>{line}</span>
+                    <AnimatedText trigger="load" delay={0.15 + i * 0.09}>{line}</AnimatedText>
                   </motion.li>
                 ))}
               </ul>

@@ -13,7 +13,9 @@ export type Member = {
   tags: string[];
 };
 
-const DEFAULT_ICON = "/team/icons/default-avatar.jpg";
+const asset = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\//, "")}`;
+
+const DEFAULT_ICON = asset("/team/icons/default-avatar.jpg");
 
 export const MEMBERS: Member[] = [
   {
@@ -21,7 +23,7 @@ export const MEMBERS: Member[] = [
     nick: "0lyx",
     name: "Андрюха",
     aka: ["0lyx", "0neLoveInMyHeart", "KsyushaTorpeda"],
-    icon: "/team/icons/olyx-andryuha.jpg",
+    icon: asset("/team/icons/olyx-andryuha.jpg"),
     bio: [
       "Фирменное приветствие — «БАН нахуй».",
       "Любит худых, ебёт любых: 9 см — больше только в кино.",
@@ -36,7 +38,7 @@ export const MEMBERS: Member[] = [
     nick: "Rashik",
     name: "Некит",
     aka: ["hardcode", "KatyaMinet"],
-    icon: "/team/icons/nekit.jpg",
+    icon: asset("/team/icons/nekit.jpg"),
     bio: [
       "Выпил пива — и жизнь красива.",
       "Фарту масти, хуям по пасти.",
@@ -50,7 +52,7 @@ export const MEMBERS: Member[] = [
     nick: "Mountain",
     name: "Андрюша",
     aka: ["Ra1sag"],
-    icon: "/team/icons/andryusha-mountain.jpg",
+    icon: asset("/team/icons/andryusha-mountain.jpg"),
     bio: [
       "Пробитый лобешник",
       "Сын Олуха",
@@ -78,7 +80,7 @@ export const MEMBERS: Member[] = [
     nick: "Yusayner",
     name: "Альберт · Юса",
     aka: ["ynero4ka", "yusayner", "0AlBrexT"],
-    icon: "/team/icons/yusa-albert.jpg",
+    icon: asset("/team/icons/yusa-albert.jpg"),
     bio: [
       "Миленький девственник",
       "Мощный дефер",
@@ -93,7 +95,7 @@ export const MEMBERS: Member[] = [
     nick: "brusik",
     name: "Бронислав",
     aka: ["3213"],
-    icon: "/team/icons/bronik-brusik.jpg",
+    icon: asset("/team/icons/bronik-brusik.jpg"),
     bio: [
       "Секс-контроль",
       "Бизнес мен",
@@ -109,7 +111,7 @@ export const MEMBERS: Member[] = [
     nick: "0nb",
     name: "Максимус",
     aka: ["0nb", "fleks_", "nefleks"],
-    icon: "/team/icons/maksimus.jpg",
+    icon: asset("/team/icons/maksimus.jpg"),
     bio: [
       "Ебырь хонея",
       "Не гей",
@@ -123,7 +125,7 @@ export const MEMBERS: Member[] = [
     nick: "skazka",
     name: "Кирилл",
     aka: ["k3strx", "SkazO4n1k", "narkopr1ton", "PussyDestroyer"],
-    icon: "/team/icons/skazka-kirill.jpg",
+    icon: asset("/team/icons/skazka-kirill.jpg"),
     bio: [
       "Кирюша пися",
       "Топ-1 PvP своего разума.",
@@ -136,7 +138,7 @@ export const MEMBERS: Member[] = [
     nick: "kondelaka",
     name: "Саша",
     aka: ["kondelaka"],
-    icon: "/team/icons/kandelaka.jpg",
+    icon: asset("/team/icons/kandelaka.jpg"),
     bio: [
       "Если легенду забыли — значит, он не был легендой.",
       "Имбуля",
@@ -151,7 +153,7 @@ export const MEMBERS: Member[] = [
     nick: "Рашик",
     name: "Артём",
     aka: ["rash", "Rash358", "Dark1pulse"],
-    icon: "/team/icons/rash.jpg",
+    icon: asset("/team/icons/rash.jpg"),
     bio: [
       "Светлая лошадка",
       "дамский угодник",
@@ -166,7 +168,7 @@ export const MEMBERS: Member[] = [
     nick: "uto",
     name: "Георгий",
     aka: ["PylaHaBuleT", "Uto123", "GeorgyLobanov"],
-    icon: "/team/icons/uto-georgiy.jpg",
+    icon: asset("/team/icons/uto-georgiy.jpg"),
     bio: [
       "Турникмен",
       "65кг ярости",
@@ -181,4 +183,4 @@ export const MEMBERS: Member[] = [
 ];
 
 export const DISCORD_URL = "https://discord.gg/8D2KASUz9";
-export const DISCORD_ICON = "/team/icons/discord.png";
+export const DISCORD_ICON = asset("/team/icons/discord.png");

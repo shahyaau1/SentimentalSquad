@@ -31,7 +31,7 @@ export default function MemberModal({ member, index, onClose }: Props) {
           exit={{ opacity: 0 }}
           role="dialog"
           aria-modal="true"
-          aria-label={`Досье участника ${member.name}`}
+          aria-label={`Карточка участника ${member.name}`}
         >
           <button
             type="button"
@@ -50,7 +50,7 @@ export default function MemberModal({ member, index, onClose }: Props) {
             <button
               type="button"
               onClick={onClose}
-              aria-label="Закрыть досье"
+              aria-label="Закрыть карточку"
               className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-neutral-800 text-white ring-1 ring-neutral-700 transition hover:rotate-90 hover:bg-neutral-700"
             >
               <X className="h-5 w-5" />

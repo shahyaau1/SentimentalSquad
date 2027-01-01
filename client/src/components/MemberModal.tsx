@@ -92,10 +92,10 @@ export default function MemberModal({ member, index, onClose }: Props) {
               <ul className="mt-7 space-y-2.5 rounded-2xl border border-neutral-800 bg-neutral-900 p-5">
                 {member.bio.map((line, i) => (
                   <motion.li
-                    key={i}
-                    initial={{ opacity: 0, x: -12 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.35, delay: 0.12 + i * 0.07 }}
+                    key={`${member.id}-${i}`}
+                    initial={{ opacity: 0, x: -16, y: 6 }}
+                    animate={{ opacity: 1, x: 0, y: 0 }}
+                    transition={{ duration: 0.4, delay: 0.15 + i * 0.09, ease: [0.22, 1, 0.36, 1] }}
                     className="flex items-start gap-3 text-[15px] leading-relaxed text-neutral-200"
                   >
                     <span aria-hidden className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-lime-400" />
@@ -105,13 +105,16 @@ export default function MemberModal({ member, index, onClose }: Props) {
               </ul>
 
               <div className="mt-5 flex flex-wrap gap-2">
-                {member.tags.map((t) => (
-                  <span
-                    key={t}
+                {member.tags.map((t, i) => (
+                  <motion.span
+                    key={`${member.id}-tag-${t}`}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.3, delay: 0.2 + i * 0.06 }}
                     className="rounded-full bg-neutral-800 px-3 py-1.5 text-xs font-semibold text-neutral-200 ring-1 ring-neutral-700"
                   >
                     {t}
-                  </span>
+                  </motion.span>
                 ))}
               </div>
             </div>

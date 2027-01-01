@@ -1,14 +1,20 @@
 # Sentimental Squad
 
-React / Express / tRPC / Drizzle starter, adapted from the Sandbox web-db-user template.
+Официальный сайт команды Sentimental Squad — состав из 11 участников: ники, имена, aka и описание каждого игрока. Клик по карточке открывает досье участника.
 
-- `pnpm dev`: development server; honors `PORT` (default 3000).
-- `pnpm build` / `pnpm start`: build and serve `dist/index.js` and `dist/public/`.
-- `pnpm db:migrate`: apply checked-in migrations. `pnpm db:push`: generate and apply new schema changes.
-- `pnpm check` / `pnpm test`: types and application tests.
+## Стек
 
-Start with the Webdev skill's default-template guide. Platform login, storage, payments and service contracts live in its shared references; read the relevant capability before extending its helper.
+- Vite + React 19 + TypeScript
+- Tailwind CSS 4, framer-motion
+- Шрифты Unbounded и Golos Text лежат локально в `client/public/fonts/`, аватарки — в `client/public/team/icons/`
 
-`server/_core/publicConfig.ts` exposes only named public runtime values. Private keys stay server-side. The platform serves managed `/manus-storage/` assets; the application does not register a second proxy.
+## Запуск
 
-Platform configuration is readable and editable through `webdev.config`. Default settings are initial values, not enforced constraints. The agent may modify the files, commands and configuration or follow the flexible guide for another stack.
+```bash
+pnpm install
+pnpm dev:static   # разработка, http://localhost:3000
+pnpm build:static # статическая сборка в dist/public
+pnpm check        # проверка типов
+```
+
+Сайт полностью статичный: сервер и база данных не нужны. Данные команды — в `client/src/data/team.ts`.

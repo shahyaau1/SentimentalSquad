@@ -134,7 +134,7 @@ export const MEMBERS: Member[] = [
   },
   {
     id: "rash",
-    nick: "Раш",
+    nick: "Рашик",
     name: "Артём",
     aka: ["rash", "Rash358", "Dark1pulse"],
     icon: "/team/icons/rash.jpg",

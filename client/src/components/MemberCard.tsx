@@ -35,10 +35,6 @@ export default function MemberCard({ member, index, onOpen }: Props) {
           <span className="inline-flex items-center gap-1 rounded-full bg-lime-400 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-black">
             <Crown className="h-3 w-3" /> {member.role}
           </span>
-        ) : member.age ? (
-          <span className="rounded-full border border-neutral-700 px-2.5 py-1 font-mono text-[11px] font-semibold text-neutral-300">
-            {member.age} лет
-          </span>
         ) : (
           <span className="rounded-full border border-neutral-700 px-2.5 py-1 text-[11px] font-semibold text-neutral-400">
             состав
@@ -63,9 +59,6 @@ export default function MemberCard({ member, index, onOpen }: Props) {
           {member.nick}
         </h3>
         <p className="mt-1 text-sm font-medium text-neutral-400">{member.name}</p>
-        {member.age && (
-          <p className="mt-0.5 font-mono text-xs text-neutral-500">{member.age} years</p>
-        )}
       </div>
 
       <div className="mt-4 flex flex-wrap justify-center gap-1.5">

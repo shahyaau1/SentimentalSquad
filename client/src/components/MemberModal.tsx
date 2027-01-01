@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ExternalLink, X } from "lucide-react";
+import { X } from "lucide-react";
 import type { Member } from "@/data/team";
 
 type Props = {
@@ -77,11 +77,6 @@ export default function MemberModal({ member, index, onClose }: Props) {
                   </h3>
                   <p className="mt-2 text-base font-semibold text-neutral-300">{member.name}</p>
                   <div className="mt-3 flex flex-wrap justify-center gap-2 sm:justify-start">
-                    {member.age && (
-                      <span className="rounded-full border border-neutral-700 px-3 py-1 font-mono text-xs text-neutral-200">
-                        {member.age} years
-                      </span>
-                    )}
                     {member.role && (
                       <span className="rounded-full bg-lime-400 px-3 py-1 text-xs font-black uppercase tracking-wide text-black">
                         {member.role}
@@ -94,9 +89,20 @@ export default function MemberModal({ member, index, onClose }: Props) {
                 </div>
               </div>
 
-              <p className="mt-7 rounded-2xl border border-neutral-800 bg-neutral-900 p-5 text-[15px] leading-relaxed text-neutral-200">
-                {member.bio}
-              </p>
+              <ul className="mt-7 space-y-2.5 rounded-2xl border border-neutral-800 bg-neutral-900 p-5">
+                {member.bio.map((line, i) => (
+                  <motion.li
+                    key={i}
+                    initial={{ opacity: 0, x: -12 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.35, delay: 0.12 + i * 0.07 }}
+                    className="flex items-start gap-3 text-[15px] leading-relaxed text-neutral-200"
+                  >
+                    <span aria-hidden className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-lime-400" />
+                    <span>{line}</span>
+                  </motion.li>
+                ))}
+              </ul>
 
               <div className="mt-5 flex flex-wrap gap-2">
                 {member.tags.map((t) => (
@@ -108,17 +114,6 @@ export default function MemberModal({ member, index, onClose }: Props) {
                   </span>
                 ))}
               </div>
-
-              {member.link && (
-                <a
-                  href={member.link.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-7 inline-flex items-center gap-2 rounded-full bg-lime-400 px-5 py-2.5 text-sm font-black text-black transition hover:bg-lime-300"
-                >
-                  {member.link.label} <ExternalLink className="h-4 w-4" />
-                </a>
-              )}
             </div>
           </motion.div>
         </motion.div>

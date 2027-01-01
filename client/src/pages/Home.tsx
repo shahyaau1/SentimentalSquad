@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowDown, ExternalLink, MessageCircle, Users } from "lucide-react";
+import { ArrowDown, MessageCircle, Users } from "lucide-react";
 import MemberCard from "@/components/MemberCard";
 import MemberModal from "@/components/MemberModal";
 import Marquee from "@/components/Marquee";
-import { DISCORD_ICON, DISCORD_URL, GITHUB_OLD_URL, MEMBERS, type Member } from "@/data/team";
+import { DISCORD_ICON, DISCORD_URL, MEMBERS, type Member } from "@/data/team";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -82,7 +82,7 @@ export default function Home() {
           transition={{ duration: 0.7, delay: 0.35, ease: EASE }}
           className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-neutral-400 sm:text-lg"
         >
-          Официальный состав команды. Изучи ники, возраст и роли каждого участника —
+          Официальный состав команды. Изучи ники и роли каждого участника —
           клик по карточке открывает досье.
         </motion.p>
 
@@ -145,9 +145,6 @@ export default function Home() {
             <span>
               <span className="font-black text-lime-300">{owners.length}</span> 0wner-а
             </span>
-            <span>
-              <span className="font-black text-lime-300">{MEMBERS.filter((m) => m.age).length}</span> с указанным возрастом
-            </span>
           </div>
         </motion.div>
       </section>
@@ -171,7 +168,7 @@ export default function Home() {
             </span>
             <h2 className="font-display mt-2 text-4xl font-black text-white sm:text-5xl">Состав команды</h2>
             <p className="mt-3 max-w-xl text-neutral-400">
-              Одиннадцать игроков: ники, имена, возраст и роли. Нажми на карточку, чтобы увидеть полное досье.
+              Одиннадцать игроков: ники, имена и роли. Нажми на карточку, чтобы увидеть полное досье.
             </p>
           </div>
           <div className="rounded-2xl border border-neutral-800 bg-neutral-900 px-5 py-4 text-center">
@@ -189,11 +186,10 @@ export default function Home() {
 
       {/* OWNERS strip */}
       <section className="relative z-10 border-y border-neutral-800 bg-neutral-950">
-        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-14 sm:px-6 md:grid-cols-3">
+        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-14 sm:px-6 md:grid-cols-2">
           {[
             { k: "0wner Sentimental", v: "Андрюха · Некит", d: "Владельцы команды: 0lyx и Rashik." },
-            { k: "Discord", v: "discord.gg/zHy6fkqtU", d: "Основной канал команды — заходи в голосовые." },
-            { k: "Источник", v: "GitHub · Sentimentall", d: "Актуальный состав и ники взяты из обновлённого репозитория." },
+            { k: "Discord", v: "discord.gg/8D2KASUz9", d: "Основной канал команды — заходи в голосовые." },
           ].map((x, i) => (
             <motion.div
               key={x.k}
@@ -222,9 +218,6 @@ export default function Home() {
           <h2 className="font-display mt-7 text-4xl font-black leading-tight sm:text-5xl">
             Команда на связи <span className="text-lime-300">в Discord</span>
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-neutral-400">
-            Хочешь познакомиться с составом лично? Заходи на сервер — там все одиннадцать.
-          </p>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
             <a
               href={DISCORD_URL}
@@ -233,14 +226,6 @@ export default function Home() {
               className="inline-flex items-center gap-2 rounded-full bg-lime-400 px-8 py-4 text-base font-black text-black transition hover:bg-lime-300"
             >
               <MessageCircle className="h-5 w-5" /> Открыть Discord
-            </a>
-            <a
-              href={GITHUB_OLD_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-neutral-600 bg-neutral-900 px-8 py-4 text-base font-bold text-white transition hover:border-lime-400 hover:text-lime-300"
-            >
-              Репозиторий Sentimentall <ExternalLink className="h-4 w-4" />
             </a>
           </div>
         </motion.div>
@@ -251,7 +236,7 @@ export default function Home() {
           <span className="font-display font-black tracking-wide text-neutral-300">
             SENTIMENTAL <span className="text-lime-300">SQUAD</span>
           </span>
-          <span>Официальный состав команды · данные из репозитория Sentimentall</span>
+          <span>Официальный состав команды</span>
         </div>
       </footer>
 

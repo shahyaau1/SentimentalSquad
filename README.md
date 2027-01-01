@@ -1,5 +1,7 @@
 # Sentimental Squad
 
+**Сайт:** https://shahyaau1.github.io/SentimentalSquad/
+
 Официальный сайт команды Sentimental Squad — состав из 11 участников: ники, имена, aka и описание каждого игрока. Клик по карточке открывает досье участника.
 
 ## Стек

@@ -13,13 +13,13 @@ import Home from "./pages/Home";
 //   separately, so the number of requests grows with the number of pages
 
 function Router() {
-  // make sure to consider if you need authentication for certain routes
+  // Одностраничный сайт: главная открывается при любом пути.
+  // На GitHub Pages адрес вида /SentimentalSquad/ роутер воспринял бы как
+  // несуществующий маршрут и увёл на /404 — поэтому Home рендерим всегда.
   return (
     <Switch>
-      <Route path={"/"} component={Home} />
       <Route path={"/404"} component={NotFound} />
-      {/* Final fallback route */}
-      <Route component={NotFound} />
+      <Route component={Home} />
     </Switch>
   );
 }

@@ -4,8 +4,11 @@ import { AlertCircle, Home } from "lucide-react";
 import { useEffect } from "react";
 import { useLocation } from "wouter";
 
-// Hosting answers this path with HTTP 404 while still serving the app.
-const NOT_FOUND_PATH = "/404";
+// На GitHub Pages сайт живёт в подпапке (/SentimentalSquad/), а путь /404
+// отдаёт сам GitHub. Редирект строим от базового пути, чтобы не уводить
+// посетителей на чужую страницу «There isn't a GitHub Pages site here».
+const BASE_PATH = import.meta.env.BASE_URL.replace(/\/$/, "");
+const NOT_FOUND_PATH = `${BASE_PATH}/404`;
 
 // Render for unknown routes and for items the server confirmed missing (e.g. `/page/:id`).
 // The redirect is irreversible: never render while loading, on other errors, or before auth resolves.

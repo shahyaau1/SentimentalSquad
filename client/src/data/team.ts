@@ -72,6 +72,8 @@ export const MEMBERS: Member[] = [
       "Я ничто",
       "admin CrazyFamily",
       "ебырь FEIN/NIGHTFAMILY",
+      "Ебарь фейна кисуке амазинга",
+      "25/8 онлайн",
     ],
     tags: ["CrazyFamily", "FEIN", "NIGHTFAMILY"],
   },
